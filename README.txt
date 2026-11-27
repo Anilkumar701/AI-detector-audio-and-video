@@ -142,6 +142,18 @@ the machine that needs them.
 
 TROUBLESHOOTING
 ---------------
+"error: metadata-generation-failed / Unknown compiler(s): cl, gcc" while
+installing requirements
+  pip tried to build scikit-image from source because the requested version
+  has no prebuilt wheel for your Python. requirements.txt pins
+  scikit-image>=0.27.0rc1, which ships wheels for Python 3.11-3.15. Pull the
+  latest requirements.txt and try again. If you are on an older Python and
+  still hit this, upgrade Python instead of installing a C++ compiler.
+
+ModuleNotFoundError after a failed install
+  If pip fails part-way it installs nothing, so every import then fails. Fix
+  the install error first, then re-run: pip install -r requirements.txt
+
 "cannot cache function ... no locator available for file"
   The numba cache folder is not writable. audio_detector.py already
   redirects it to .numba_cache/ inside the project. If it still happens,

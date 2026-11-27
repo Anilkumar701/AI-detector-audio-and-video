@@ -8,4 +8,8 @@ librosa
 soundfile
 scikit-learn
 joblib
-scikit-image
+# scikit-image 0.26.0 has no prebuilt wheel for Python 3.15, so pip tries to
+# compile it from source and fails on machines without a C/C++ compiler.
+# Version 0.27.0rc1 ships ready-made wheels for 3.11-3.15; naming the
+# pre-release explicitly lets pip accept it without needing --pre.
+scikit-image>=0.27.0rc1
