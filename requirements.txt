@@ -1,0 +1,10 @@
+Flask
+Pillow
+pytesseract
+PyMuPDF
+numpy
+librosa
+soundfile
+scikit-learn
+joblib
+scikit-image

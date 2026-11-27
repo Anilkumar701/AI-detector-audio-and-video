@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+:root { --ink: #172b4d; --muted: #64748b; --line: #dce5ef; --blue: #1674c5; }
+body { margin: 0; padding: 24px 14px; background: #f2f6fb; color: #202b3b; font-family: Arial, sans-serif; }
+.container { max-width: 980px; margin: 12px auto; padding: 30px; background: #fff; border: 1px solid #e5ebf2; border-radius: 18px; box-shadow: 0 12px 36px #17365d12; }
+.hero { text-align: center; padding: 10px 12px 22px; }
+.eyebrow { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: 1.5px; }
+h1 { color: var(--ink); font-size: clamp(25px, 4vw, 35px); line-height: 1.2; margin: 12px auto; max-width: 760px; }
+h2 { color: var(--ink); font-size: 21px; margin: 0 0 15px; }
+h3 { color: var(--ink); margin-top: 0; }
+h4 { color: #34445c; margin-bottom: 7px; }
+.sub, .note, .help { color: var(--muted); line-height: 1.55; }
+form { margin-top: 10px; }
+.mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0 22px; }
+.mode-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 18px 12px; border: 1.5px solid var(--line); border-radius: 13px; cursor: pointer; transition: .15s ease; }
+.mode-card:has(input:checked) { border-color: var(--blue); background: #f0f7ff; box-shadow: 0 0 0 3px #1674c51a; }
+.mode-card input { accent-color: var(--blue); }
+.mode-icon { font-size: 29px; font-weight: bold; }
+.mode-card strong { color: var(--ink); }
+.mode-card small { color: var(--muted); line-height: 1.35; }
+.document-card .mode-icon, .green { color: #16875a; }
+.audio-card .mode-icon, .purple { color: #7650c8; }
+.both-card .mode-icon { color: var(--blue); }
+.upload-panel { border: 1px solid var(--line); border-radius: 13px; padding: 20px; margin: 16px 0; background: #fcfdff; }
+.upload-panel[hidden] { display: none; }
+.panel-heading { display: flex; align-items: center; gap: 13px; margin-bottom: 18px; }
+.panel-heading h2 { margin: 0 0 4px; }
+.panel-heading p { margin: 0; color: var(--muted); font-size: 14px; }
+.panel-icon { font-size: 30px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: #edf8f2; }
+.panel-icon.purple { background: #f3efff; }
+label:not(.mode-card) { display: block; font-weight: 700; margin: 13px 0 7px; }
+input[type=file], select { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: white; }
+.help { display: block; margin-top: 6px; font-size: 12px; }
+.scan-button { display: block; width: 100%; padding: 15px; margin-top: 20px; border: 0; border-radius: 9px; color: white; background: #1769aa; font-size: 16px; font-weight: 700; cursor: pointer; }
+.scan-button:hover { background: #12558b; }
+.results, .info { margin-top: 28px; padding: 22px; background: #f8fafd; border: 1px solid var(--line); border-radius: 13px; }
+.result-card { padding: 18px; margin: 14px 0; border: 1px solid var(--line); border-left: 5px solid #16875a; border-radius: 10px; background: white; }
+.audio-result { border-left-color: #7650c8; }
+.status { font-weight: 800; color: var(--ink); }
+.note { font-size: 13px; }
+.warning { padding: 12px; border-radius: 8px; background: #fff6df; color: #78551b; line-height: 1.5; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f7f9fc; padding: 12px; border: 1px solid var(--line); border-radius: 7px; }
+.message { background: #fff2d9; color: #78551b; padding: 8px 15px; border-radius: 8px; }
+.workflow { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 14px 0; }
+.workflow span { padding: 9px 11px; border-radius: 8px; background: #edf4fb; color: #244b72; font-size: 13px; }
+.workflow b { color: var(--blue); }
+.info li, .result-card li { margin: 7px 0; line-height: 1.45; }
+@media (max-width: 650px) { .container { padding: 19px; } .mode-grid { grid-template-columns: 1fr; } .mode-card { display: grid; grid-template-columns: auto 1fr; text-align: left; justify-items: start; } .mode-card small { grid-column: 2; } .workflow { align-items: flex-start; flex-direction: column; } .workflow b { transform: rotate(90deg); } }
