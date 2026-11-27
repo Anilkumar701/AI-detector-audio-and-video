@@ -1,0 +1,5 @@
+{
+  "name": "Identity & Voice Screening",
+  "description": "Fake Identity Document & Voice-Cloning Detection web application with Document, Audio, Combined, and Personal Photo screening modules.",
+  "requestFramePermissions": []
+}
