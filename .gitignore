@@ -1,9 +1,12 @@
-node_modules/
-.next/
-out/
-.env
-.env.local
+__pycache__/
+*.pyc
+.numba_cache/
+.venv/
+venv/
 uploads/
+dataset/
+models/*.pkl
+.env
 *.log
 .DS_Store
 Thumbs.db

@@ -32,7 +32,6 @@ input[type=file], select { width: 100%; padding: 12px; border: 1px solid #cbd5e1
 .help { display: block; margin-top: 6px; font-size: 12px; }
 .scan-button { display: block; width: 100%; padding: 15px; margin-top: 20px; border: 0; border-radius: 9px; color: white; background: #1769aa; font-size: 16px; font-weight: 700; cursor: pointer; }
 .scan-button:hover { background: #12558b; }
-.scan-button:disabled { opacity: 0.7; cursor: wait; }
 .results, .info { margin-top: 28px; padding: 22px; background: #f8fafd; border: 1px solid var(--line); border-radius: 13px; }
 .result-card { padding: 18px; margin: 14px 0; border: 1px solid var(--line); border-left: 5px solid #16875a; border-radius: 10px; background: white; }
 .audio-result { border-left-color: #7650c8; }

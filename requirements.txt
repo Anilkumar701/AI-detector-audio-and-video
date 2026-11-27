@@ -1,0 +1,11 @@
+Flask
+Pillow
+pytesseract
+PyMuPDF
+numpy
+opencv-python
+librosa
+soundfile
+scikit-learn
+joblib
+scikit-image

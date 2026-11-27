@@ -1,0 +1,371 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Identity & Voice Screening</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+    <header class="hero">
+        <div class="eyebrow">AI-POWERED SCREENING • STUDENT PROJECT</div>
+        <h1>Fake Identity Document & Voice-Cloning Detection</h1>
+        <p class="sub">
+            Choose one module or scan a document and audio recording together.
+            Each module produces its own result.
+        </p>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="message" role="alert">
+                {% for m in messages %}
+                    <p>{{ m }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" enctype="multipart/form-data" id="scanForm">
+
+        <h2>Choose Scanning Option</h2>
+
+        <div class="mode-grid">
+
+            <label class="mode-card document-card">
+                <input type="radio" name="scan_mode" value="document"
+                {% if selected_mode == 'document' %}checked{% endif %}>
+                <span class="mode-icon">▤</span>
+                <strong>Document Scan</strong>
+                <small>Check a document image or PDF</small>
+            </label>
+
+            <label class="mode-card audio-card">
+                <input type="radio" name="scan_mode" value="audio"
+                {% if selected_mode == 'audio' %}checked{% endif %}>
+                <span class="mode-icon">♫</span>
+                <strong>Audio Scan</strong>
+                <small>Check a voice recording</small>
+            </label>
+
+            <label class="mode-card both-card">
+                <input type="radio" name="scan_mode" value="both"
+                {% if selected_mode == 'both' %}checked{% endif %}>
+                <span class="mode-icon">＋</span>
+                <strong>Both Scan</strong>
+                <small>Check document and audio</small>
+            </label>
+
+            <label class="mode-card">
+                <input type="radio" name="scan_mode" value="personal_photo"
+                {% if selected_mode == 'personal_photo' %}checked{% endif %}>
+                <span class="mode-icon">📷</span>
+                <strong>Personal Photo Scan</strong>
+                <small>Check real, edited and AI-generated photos</small>
+            </label>
+
+        </div>
+
+        <!-- DOCUMENT MODULE -->
+        <section class="upload-panel" id="documentPanel">
+
+            <div class="panel-heading">
+                <span class="panel-icon green">▤</span>
+                <div>
+                    <h2>Document Module</h2>
+                    <p>OCR, consistency checks and AI-image screening</p>
+                </div>
+            </div>
+
+            <label for="document_type">Document category</label>
+
+            <select name="document_type" id="document_type">
+                <option value="marks_card">Marks card</option>
+                <option value="student_id">Student ID card</option>
+                <option value="personal_id">Personal ID card</option>
+                <option value="general">Other document</option>
+            </select>
+
+            <label for="document">Upload document image / PDF</label>
+
+            <input type="file" name="document" id="document"
+                   accept=".png,.jpg,.jpeg,.pdf">
+
+            <small class="help">
+                Supported: PNG, JPG, JPEG and PDF. Maximum 15 MB.
+            </small>
+
+        </section>
+
+        <!-- AUDIO MODULE -->
+        <section class="upload-panel" id="audioPanel">
+
+            <div class="panel-heading">
+                <span class="panel-icon purple">♫</span>
+                <div>
+                    <h2>Audio Module</h2>
+                    <p>DeepGuard MFCC + GMM deepfake audio detection</p>
+                </div>
+            </div>
+
+            <label for="audio">Upload voice recording</label>
+
+            <input type="file" name="audio" id="audio"
+                   accept=".wav,.mp3,.mpeg,.mpg,.flac,.ogg,.oga,.opus,.m4a,.aac,.mp4,.webm,.wma,.amr,audio/*">
+
+            <small class="help">
+                Supported: WAV, MP3, MPEG (.mpeg / .mpg), FLAC,
+                OGG / Opus (WhatsApp voice notes), M4A and most common
+                audio formats. Maximum 15 MB.
+            </small>
+
+        </section>
+
+        <!-- PERSONAL PHOTO MODULE -->
+        <section class="upload-panel" id="photoPanel" hidden>
+
+            <div class="panel-heading">
+                <span class="panel-icon green">📷</span>
+                <div>
+                    <h2>Personal Photo Module</h2>
+                    <p>Real, edited and AI-generated photo classification</p>
+                </div>
+            </div>
+
+            <label for="personal_photo">Upload personal photo</label>
+
+            <input type="file" name="personal_photo" id="personal_photo"
+                   accept=".png,.jpg,.jpeg">
+
+            <small class="help">
+                Supported: PNG, JPG and JPEG. Maximum 15 MB.
+            </small>
+
+        </section>
+
+        <button type="submit" class="scan-button">
+            Start Selected Scan
+        </button>
+
+    </form>
+
+    <!-- SCREENING RESULTS -->
+    {% if result %}
+
+    <section class="results" aria-live="polite">
+
+        <h2>Screening Results</h2>
+
+        <!-- DOCUMENT RESULTS -->
+        {% if result.document %}
+
+        <article class="result-card document-result">
+
+            <h3>Document Risk Assessment</h3>
+
+            <p class="status">{{ result.document.label }}</p>
+
+            <p>
+                <b>Document Risk Score:</b>
+                {{ result.document.risk_score }}/100
+            </p>
+
+            <h4>OCR and consistency review</h4>
+
+            <ul>
+                {% for reason in result.document.reasons %}
+                    <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+
+            <h4>AI-generated image screening</h4>
+
+            <p><b>{{ result.document.image_ai_detection.label }}</b></p>
+
+            {% if result.document.image_ai_detection.risk_score is not none %}
+                <p>
+                    <b>AI-generated image indicator:</b>
+                    {{ result.document.image_ai_detection.risk_score }}%
+                </p>
+            {% endif %}
+
+            <p class="note">
+                {{ result.document.image_ai_detection.note }}
+            </p>
+
+            <p>
+                <b>Image recompression clue:</b>
+                {{ result.document.ela_hint }}
+            </p>
+
+            <details>
+                <summary>View OCR extracted text</summary>
+                <pre>{{ result.document.ocr_text }}</pre>
+            </details>
+
+            <p class="note">{{ result.document.note }}</p>
+
+        </article>
+
+        {% endif %}
+
+        <!-- AUDIO RESULTS -->
+        {% if result.audio %}
+
+        <article class="result-card audio-result">
+
+            <h3>Audio Risk Assessment</h3>
+
+            <p class="status">{{ result.audio.label }}</p>
+
+            {% if result.audio.risk_score is not none %}
+                <p>
+                    <b>Audio Risk Score (fake likelihood):</b>
+                    {{ result.audio.risk_score }}%
+                </p>
+                <p>
+                    <b>Genuine likelihood:</b>
+                    {{ result.audio.real_score }}%
+                    &nbsp;·&nbsp;
+                    <b>Deepfake likelihood:</b>
+                    {{ result.audio.fake_score }}%
+                </p>
+                <p>
+                    <b>Model:</b>
+                    {{ result.audio.model_used }}
+                </p>
+            {% endif %}
+
+            <p class="note">{{ result.audio.note }}</p>
+
+        </article>
+
+        {% endif %}
+
+        <!-- PERSONAL PHOTO RESULTS -->
+        {% if result.personal_photo %}
+
+        <article class="result-card">
+
+            <h3>Personal Photo Detection Results</h3>
+
+            <p class="status">
+                Predicted Category:
+                {{ result.personal_photo.predicted_label }}
+            </p>
+
+            <h4>Confidence Scores</h4>
+
+            <p>
+                <b>Real / Original:</b>
+                {{ result.personal_photo.confidence_scores.real }}%
+            </p>
+
+            <p>
+                <b>Edited / Manipulated:</b>
+                {{ result.personal_photo.confidence_scores.edited }}%
+            </p>
+
+            <p>
+                <b>AI-generated:</b>
+                {{ result.personal_photo.confidence_scores.ai_generated }}%
+            </p>
+
+            <p class="note">
+                {{ result.personal_photo.note }}
+            </p>
+
+        </article>
+
+        {% endif %}
+
+        <p class="warning">
+            These are experimental screening indicators, not proof of fraud
+            or authenticity. Review the original material independently.
+        </p>
+
+    </section>
+
+    {% endif %}
+
+    <!-- PROJECT INFORMATION -->
+    <section class="info">
+
+        <h2>How the System Works</h2>
+
+        <div class="workflow">
+            <span>Upload selected input</span>
+            <b>→</b>
+            <span>Detection module</span>
+            <b>→</b>
+            <span>Separate risk assessment</span>
+            <b>→</b>
+            <span>Results dashboard</span>
+        </div>
+
+        <ul>
+            <li>Document checks use OCR, basic field checks and image clues.</li>
+            <li>Audio checks use DeepGuard MFCC + GMM log-likelihood scoring.</li>
+            <li>Personal photo checks classify real, edited and AI-generated photos.</li>
+            <li>Document and audio risk scores are independent and never combined.</li>
+            <li>Do not upload real people's identity documents or photos without permission.</li>
+        </ul>
+
+    </section>
+
+</div>
+
+<script>
+
+const modeInputs = document.querySelectorAll(
+    'input[name="scan_mode"]'
+);
+
+const documentPanel = document.getElementById('documentPanel');
+const audioPanel = document.getElementById('audioPanel');
+const photoPanel = document.getElementById('photoPanel');
+
+const documentInput = document.getElementById('document');
+const audioInput = document.getElementById('audio');
+const photoInput = document.getElementById('personal_photo');
+
+function updatePanels() {
+
+    const selected = document.querySelector(
+        'input[name="scan_mode"]:checked'
+    );
+
+    const mode = selected ? selected.value : 'both';
+
+    const showDocument =
+        mode === 'document' || mode === 'both';
+
+    const showAudio =
+        mode === 'audio' || mode === 'both';
+
+    const showPhoto =
+        mode === 'personal_photo';
+
+    documentPanel.hidden = !showDocument;
+    audioPanel.hidden = !showAudio;
+    photoPanel.hidden = !showPhoto;
+
+    documentInput.required = showDocument;
+    audioInput.required = showAudio;
+    photoInput.required = showPhoto;
+}
+
+modeInputs.forEach(input => {
+    input.addEventListener('change', updatePanels);
+});
+
+updatePanels();
+
+</script>
+
+</body>
+</html>
